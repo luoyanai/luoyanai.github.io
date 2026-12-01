@@ -1,0 +1,67 @@
+<mujoco model="classic_UR5_with_image_servo">
+  <compiler angle="radian" inertiafromgeom="false" />
+  <option timestep="0.0016666666666666668" gravity="0 0 -9.80665" integrator="implicitfast" />
+  <asset>
+    <mesh name="base_link" file="../model/collision/base.stl" />
+    <mesh name="shoulder_link" file="../model/collision/shoulder.stl" />
+    <mesh name="upper_arm_link" file="../model/collision/upperarm.stl" />
+    <mesh name="forearm_link" file="../model/collision/forearm.stl" />
+    <mesh name="wrist_1_link" file="../model/collision/wrist1.stl" />
+    <mesh name="wrist_2_link" file="../model/collision/wrist2.stl" />
+    <mesh name="wrist_3_link" file="../model/collision/wrist3.stl" />
+  </asset>
+  <worldbody>
+    <body name="base_link">
+      <geom type="mesh" mesh="base_link" name="base_link_geom" contype="0" conaffinity="0" />
+      <body name="shoulder_link" pos="0 0 0.089159" quat="1 0 0 0">
+        <joint type="hinge" name="shoulder_pan_joint" axis="0 0 1" range="-6.28318530718 6.28318530718" limited="true" />
+        <inertial mass="3.7" pos="0 0.00193 -0.02561" fullinertia="0.0149723583333 0.0149723583333 0.01040625 0 0 0" />
+        <geom type="mesh" mesh="shoulder_link" name="shoulder_link_geom" contype="0" conaffinity="0" />
+        <body name="upper_arm_link" pos="0 0.13585 0" quat="0.707106781188279 0 0.707106781184816 0">
+          <joint type="hinge" name="shoulder_lift_joint" axis="0 1 0" range="-6.28318530718 6.28318530718" limited="true" />
+          <inertial mass="8.393" pos="0 -0.02249 0.2125" fullinertia="0.1338858354167 0.1338858354167 0.0151074 0 -6e-13 0" />
+          <geom type="mesh" mesh="upper_arm_link" name="upper_arm_link_geom" contype="0" conaffinity="0" />
+          <body name="forearm_link" pos="0 -0.1197 0.425" quat="1 0 0 0">
+            <joint type="hinge" name="elbow_joint" axis="0 1 0" range="-3.14159265359 3.14159265359" limited="true" />
+            <inertial mass="2.33" pos="0 0.01035 0.24225" fullinertia="0.0312168035156 0.0312168035156 0.004095 0 -1e-13 0" />
+            <geom type="mesh" mesh="forearm_link" name="forearm_link_geom" contype="0" conaffinity="0" />
+            <body name="wrist_1_link" pos="0 0 0.39225" quat="0.707106781188279 0 0.707106781184816 0">
+              <joint type="hinge" name="wrist_1_joint" axis="0 1 0" range="-6.28318530718 6.28318530718" limited="true" />
+              <inertial mass="1.219" pos="0 0.0912 0.01634" fullinertia="0.0020138895833 0.0021942 0.0020138895833 -0 0 -0" />
+              <geom type="mesh" mesh="wrist_1_link" name="wrist_1_link_geom" contype="0" conaffinity="0" />
+              <body name="wrist_2_link" pos="0 0.093 0" quat="1 0 0 0">
+                <joint type="hinge" name="wrist_2_joint" axis="0 0 1" range="-6.28318530718 6.28318530718" limited="true" />
+                <inertial mass="1.219" pos="0 0.01634 0.09285" fullinertia="0.0018310395833 0.0018310395833 0.0021942 0 0 0" />
+                <geom type="mesh" mesh="wrist_2_link" name="wrist_2_link_geom" contype="0" conaffinity="0" />
+                <body name="wrist_3_link" pos="0 0 0.09465" quat="1 0 0 0">
+                  <joint type="hinge" name="wrist_3_joint" axis="0 1 0" range="-6.28318530718 6.28318530718" limited="true" />
+                  <inertial mass="0.1879" pos="0 0.081141 0" fullinertia="8.06247583e-05 0.0001321171875 8.06247583e-05 -0 0 -0" />
+                  <geom type="mesh" mesh="wrist_3_link" name="wrist_3_link_geom" contype="0" conaffinity="0" />
+                  <body name="flange_tool0" pos="0 0.0823 0" quat="0.707106781188279 -0.707106781184816 0 0">
+                    <site name="tool0" size=".002" />
+                    <inertial mass=".42" pos="0 0 .045" diaginertia="0.00035875 0.00035875 0.00021175" />
+                    <geom type="box" size=".0275 .0275 .0425" pos="0 0 .045" name="holder_geom" contype="0" conaffinity="0" />
+                    <body name="stamping" pos="0 0 0.1">
+                      <inertial mass=".18" pos="0 0 0" diaginertia="0.000418515 0.000208515 0.00060675" />
+                      <geom type="box" size=".0575 .0825 .013" name="stamp_geom" contype="0" conaffinity="0" />
+                      <site name="workpiece" size=".002" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <geom name="table" type="plane" size="3 3 .02" contype="0" conaffinity="0" />
+  </worldbody>
+  <actuator>
+    <motor joint="shoulder_pan_joint" name="drive1" ctrllimited="true" ctrlrange="-150 150" />
+    <motor joint="shoulder_lift_joint" name="drive2" ctrllimited="true" ctrlrange="-150 150" />
+    <motor joint="elbow_joint" name="drive3" ctrllimited="true" ctrlrange="-150 150" />
+    <motor joint="wrist_1_joint" name="drive4" ctrllimited="true" ctrlrange="-28 28" />
+    <motor joint="wrist_2_joint" name="drive5" ctrllimited="true" ctrlrange="-28 28" />
+    <motor joint="wrist_3_joint" name="drive6" ctrllimited="true" ctrlrange="-28 28" />
+  </actuator>
+</mujoco>

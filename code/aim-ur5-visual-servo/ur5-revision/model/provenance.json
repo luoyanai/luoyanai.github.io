@@ -1,0 +1,87 @@
+{
+  "description": "Classic Universal Robots UR5, CB-series nominal ROS model. No serial-specific calibration. Visualizations use the geometry packed with the legacy MATLAB Robotics System Toolbox robot rather than claiming the separate higher-detail Collada meshes. Per-link surfaces are the UR5 ROS collision meshes.",
+  "source_model": "MATLAB Robotics System Toolbox R2023b robotModels/roboturdf/universalUR5.urdf",
+  "source_mat": "MATLAB Robotics System Toolbox R2023b robotModels/robotmat/universalUR5.mat",
+  "source_urdf_sha256": "6a9e4fe3e5819703045c628c13b9263503d934a60e10753389f790c1cecbb998",
+  "mesh_terms": "universalRobots.rights",
+  "parts": [
+    {
+      "link": "base_link",
+      "source_mesh": "package://ur_description/meshes/ur5/collision/base.stl",
+      "stl": "collision/base.stl",
+      "vertices": 283,
+      "triangles": 578,
+      "units": "metres",
+      "link_T_mesh": "identity"
+    },
+    {
+      "link": "forearm_link",
+      "source_mesh": "package://ur_description/meshes/ur5/collision/forearm.stl",
+      "stl": "collision/forearm.stl",
+      "vertices": 537,
+      "triangles": 1050,
+      "units": "metres",
+      "link_T_mesh": "identity"
+    },
+    {
+      "link": "shoulder_link",
+      "source_mesh": "package://ur_description/meshes/ur5/collision/shoulder.stl",
+      "stl": "collision/shoulder.stl",
+      "vertices": 341,
+      "triangles": 674,
+      "units": "metres",
+      "link_T_mesh": "identity"
+    },
+    {
+      "link": "upper_arm_link",
+      "source_mesh": "package://ur_description/meshes/ur5/collision/upperarm.stl",
+      "stl": "collision/upperarm.stl",
+      "vertices": 598,
+      "triangles": 1176,
+      "units": "metres",
+      "link_T_mesh": "identity"
+    },
+    {
+      "link": "wrist_1_link",
+      "source_mesh": "package://ur_description/meshes/ur5/collision/wrist1.stl",
+      "stl": "collision/wrist1.stl",
+      "vertices": 355,
+      "triangles": 702,
+      "units": "metres",
+      "link_T_mesh": "identity"
+    },
+    {
+      "link": "wrist_2_link",
+      "source_mesh": "package://ur_description/meshes/ur5/collision/wrist2.stl",
+      "stl": "collision/wrist2.stl",
+      "vertices": 355,
+      "triangles": 702,
+      "units": "metres",
+      "link_T_mesh": "identity"
+    },
+    {
+      "link": "wrist_3_link",
+      "source_mesh": "package://ur_description/meshes/ur5/collision/wrist3.stl",
+      "stl": "collision/wrist3.stl",
+      "vertices": 233,
+      "triangles": 446,
+      "units": "metres",
+      "link_T_mesh": "identity"
+    }
+  ],
+  "visual_meshes": {
+    "base_link": {
+      "source": "https://github.com/utecrobotics/ur5/blob/master/ur5_description/meshes/ur5/visual/base.dae",
+      "processed_file": "visual/base_link.npz",
+      "coordinate_system": "meters; Z-up; identity scene transform",
+      "vertices": 960,
+      "triangles": 1932,
+      "material_slots": [
+        "Rohr-material",
+        "Scheibe-material"
+      ],
+      "comparison_to_collision": "Local AABB matches in position and scale to sub-millimeter precision.",
+      "included": false
+    }
+  }
+}

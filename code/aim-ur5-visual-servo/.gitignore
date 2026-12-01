@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+ur5-revision/dynamics/*.npz
+ur5-revision/dynamics/metrics.json
+ur5-revision/render/*.jpg
+ur5-revision/render/*.mp4
+ur5-revision/model/visual/
+ur5-photo/assets/
+ur5-photo/geometry/baked/
+ur5-photo/geometry/surface-audit.json
+ur5-photo/lab/*.npy
+ur5-photo/shading/*.npy
+ur5-photo/render/*.jpg
+ur5-photo/render/*.webp
+ur5-photo/render/*.mp4
+ur5-photo/render/edit.json

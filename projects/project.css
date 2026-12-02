@@ -22,7 +22,8 @@
 .project-intro .resources {
   gap: 1.4rem;
 }
-.project-intro .resources a {
+.project-intro .resources a,
+.project-intro .paper-availability > summary {
   display: inline-flex;
   align-items: center;
   min-height: 2.5rem;

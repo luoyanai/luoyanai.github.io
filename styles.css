@@ -60,7 +60,23 @@ h1, h2, .entry h3 { font-family: var(--serif); font-weight: 400; }
 .venue { color: var(--muted); margin-top:2px; }
 .entry .summary { color:#304a54; margin-top:8px; font-size:1rem; line-height:1.48; }
 .resources { display:flex; flex-wrap:wrap; align-items:center; gap: 6px 16px; margin-top:9px; }
-.resources a { font:600 .875rem/1.45 var(--sans); text-decoration: none; border-bottom: 1px solid #9abec8; }
+.resources a, .paper-availability > summary { font:600 .875rem/1.45 var(--sans); text-decoration: none; border-bottom: 1px solid #9abec8; }
+.paper-availability { position: relative; }
+.paper-availability > summary { display: block; color: var(--teal); cursor: pointer; list-style: none; }
+.paper-availability > summary::-webkit-details-marker { display: none; }
+.paper-availability > summary:hover { color: #053949; text-decoration: underline; }
+.paper-availability-note {
+  position: absolute;
+  z-index: 1;
+  inset: calc(100% + 3px) auto auto 0;
+  padding: .2rem .65rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: white;
+  color: var(--ink);
+  font: 500 .875rem/1.45 var(--sans);
+  white-space: nowrap;
+}
 .project-section { background:#f4f8f9; border-block:1px solid #dae7e9; }
 .projects .entry { padding-block: 24px; }
 .projects .media { background: #17313a; }
